@@ -10,5 +10,99 @@
       6,
       1
     ]
-  }
+  },
+  "edge_cases": [
+    {
+      "name": "positive and negative exposure on irregular intervals",
+      "input": {
+        "base": 10,
+        "samples": [
+          [
+            0,
+            8
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            9,
+            8
+          ]
+        ]
+      },
+      "expected": {
+        "degree_hours": 6.666667,
+        "intervals": [
+          2.666667,
+          4,
+          0
+        ],
+        "degree_hours_below": 9.666667,
+        "intervals_below": [
+          0.666667,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "name": "crossing stays finite with large readings",
+      "input": {
+        "base": 0,
+        "samples": [
+          [
+            0,
+            -1e+308
+          ],
+          [
+            1,
+            1e+308
+          ]
+        ]
+      },
+      "expected": {
+        "degree_hours": 2.5e+307,
+        "degree_hours_below": 2.5e+307
+      }
+    },
+    {
+      "name": "rejects booleans as temperature",
+      "input": {
+        "base": 0,
+        "samples": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "error": "finite numeric"
+    },
+    {
+      "name": "rejects duplicate times",
+      "input": {
+        "base": 0,
+        "samples": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "error": "strictly increase"
+    }
+  ]
 }
